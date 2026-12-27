@@ -1,0 +1,209 @@
+{
+  "version": "v5",
+  "generatedAt": "2026-12-26",
+  "budgetMaxBytes": 1363148,
+  "fileCount": 24,
+  "totalBytes": 1152984,
+  "totalMiB": 1.0996,
+  "withinBudget": true,
+  "pack": {
+    "front": "pack/pack-front.webp",
+    "back": "pack/card-back.webp"
+  },
+  "textures": {
+    "stageStone": "textures/stage-stone.webp",
+    "holoPrismTile": "textures/holo-prism-tile.webp"
+  },
+  "cardMap": {
+    "UR-01": "cards/ur-01.webp",
+    "UR-02": "cards/ur-02.webp",
+    "SSR-01": "cards/ssr-01.webp",
+    "SSR-02": "cards/ssr-02.webp",
+    "SSR-03": "cards/ssr-03.webp",
+    "SSR-04": "cards/ssr-04.webp",
+    "SSR-05": "cards/ssr-05.webp",
+    "SR-01": "cards/sr-01.webp",
+    "SR-02": "cards/sr-02.webp",
+    "SR-03": "cards/sr-03.webp",
+    "SR-04": "cards/sr-04.webp",
+    "SR-05": "cards/sr-05.webp",
+    "SR-06": "cards/sr-06.webp",
+    "SR-07": "cards/sr-07.webp",
+    "R-01": "cards/r-01.webp",
+    "R-02": "cards/r-02.webp",
+    "R-03": "cards/r-03.webp",
+    "R-04": "cards/r-04.webp",
+    "R-05": "cards/r-05.webp",
+    "R-06": "cards/r-06.webp"
+  },
+  "files": [
+    {
+      "path": "cards/r-01.webp",
+      "width": 480,
+      "height": 540,
+      "bytes": 51500,
+      "kb": 50.29
+    },
+    {
+      "path": "cards/r-02.webp",
+      "width": 480,
+      "height": 540,
+      "bytes": 52980,
+      "kb": 51.74
+    },
+    {
+      "path": "cards/r-03.webp",
+      "width": 480,
+      "height": 540,
+      "bytes": 53176,
+      "kb": 51.93
+    },
+    {
+      "path": "cards/r-04.webp",
+      "width": 480,
+      "height": 540,
+      "bytes": 53010,
+      "kb": 51.77
+    },
+    {
+      "path": "cards/r-05.webp",
+      "width": 480,
+      "height": 540,
+      "bytes": 52564,
+      "kb": 51.33
+    },
+    {
+      "path": "cards/r-06.webp",
+      "width": 480,
+      "height": 540,
+      "bytes": 53136,
+      "kb": 51.89
+    },
+    {
+      "path": "cards/sr-01.webp",
+      "width": 480,
+      "height": 540,
+      "bytes": 53058,
+      "kb": 51.81
+    },
+    {
+      "path": "cards/sr-02.webp",
+      "width": 480,
+      "height": 540,
+      "bytes": 51760,
+      "kb": 50.55
+    },
+    {
+      "path": "cards/sr-03.webp",
+      "width": 480,
+      "height": 540,
+      "bytes": 49208,
+      "kb": 48.05
+    },
+    {
+      "path": "cards/sr-04.webp",
+      "width": 480,
+      "height": 540,
+      "bytes": 51620,
+      "kb": 50.41
+    },
+    {
+      "path": "cards/sr-05.webp",
+      "width": 480,
+      "height": 540,
+      "bytes": 52102,
+      "kb": 50.88
+    },
+    {
+      "path": "cards/sr-06.webp",
+      "width": 480,
+      "height": 540,
+      "bytes": 50496,
+      "kb": 49.31
+    },
+    {
+      "path": "cards/sr-07.webp",
+      "width": 480,
+      "height": 540,
+      "bytes": 52414,
+      "kb": 51.19
+    },
+    {
+      "path": "cards/ssr-01.webp",
+      "width": 480,
+      "height": 540,
+      "bytes": 52752,
+      "kb": 51.52
+    },
+    {
+      "path": "cards/ssr-02.webp",
+      "width": 480,
+      "height": 540,
+      "bytes": 52736,
+      "kb": 51.5
+    },
+    {
+      "path": "cards/ssr-03.webp",
+      "width": 480,
+      "height": 540,
+      "bytes": 52290,
+      "kb": 51.06
+    },
+    {
+      "path": "cards/ssr-04.webp",
+      "width": 480,
+      "height": 540,
+      "bytes": 51532,
+      "kb": 50.32
+    },
+    {
+      "path": "cards/ssr-05.webp",
+      "width": 480,
+      "height": 540,
+      "bytes": 51432,
+      "kb": 50.23
+    },
+    {
+      "path": "cards/ur-01.webp",
+      "width": 480,
+      "height": 540,
+      "bytes": 52122,
+      "kb": 50.9
+    },
+    {
+      "path": "cards/ur-02.webp",
+      "width": 480,
+      "height": 540,
+      "bytes": 46356,
+      "kb": 45.27
+    },
+    {
+      "path": "pack/card-back.webp",
+      "width": 480,
+      "height": 720,
+      "bytes": 45952,
+      "kb": 44.88
+    },
+    {
+      "path": "pack/pack-front.webp",
+      "width": 640,
+      "height": 960,
+      "bytes": 53528,
+      "kb": 52.27
+    },
+    {
+      "path": "textures/holo-prism-tile.webp",
+      "width": 256,
+      "height": 256,
+      "bytes": 8294,
+      "kb": 8.1
+    },
+    {
+      "path": "textures/stage-stone.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 8966,
+      "kb": 8.76
+    }
+  ]
+}

@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="description" content="2026 年度抽卡总结 · 物理撕包互动小游戏。纯前端零联网，8 题体检或直接盲撕，体验 96 段锯齿铝箔撕包、摇包验欧非、3D 分区全息闪卡与 9:16 结案海报。" />
+  <meta name="theme-color" content="#F5EFE4" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="2026 年度抽卡总结 · 你的今年出金了吗？" />
+  <meta property="og:description" content="纯前端零联网物理撕包抽卡小游戏 · 20 张年度主卡 + 切片卡 + 2027 跨年转运签，打开即玩。" />
+  <title>2026 年度抽卡总结 · 你的今年出金了吗？</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='8' y='4' width='48' height='56' rx='8' fill='%23F5EFE4' stroke='%231A1B1E' stroke-width='4'/%3E%3Cpath d='M32 16l4.6 10.2L47 28l-8 7.2 2.2 10.8L32 40.6 22.8 46 25 35.2 17 28l10.4-1.8z' fill='%23DC4A2D' stroke='%231A1B1E' stroke-width='2.5' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body>
+  <h1 class="sr-only">2026 年度抽卡总结 · 你的今年出金了吗？</h1>
+
+  <!-- 顶栏 -->
+  <header class="top-bar">
+    <div class="brand-crest">
+      <span class="brand-dot" aria-hidden="true"></span>
+      <span>2026 年度抽卡总结</span>
+    </div>
+    <div class="utility-cluster">
+      <button class="util-btn" id="binderBtn" type="button" aria-label="打开图鉴">
+        <span>图鉴</span>
+        <strong id="binderCount">0/20</strong>
+      </button>
+      <button class="util-btn mute-btn" id="muteBtn" type="button" aria-label="音效开关" aria-pressed="false">音效开</button>
+    </div>
+  </header>
+
+  <!-- 高罕出货横幅 -->
+  <div class="pull-banner" id="pullBanner" aria-live="polite" hidden>
+    <span class="banner-kicker" id="bannerKicker">2026 HIDDEN HIT</span>
+    <strong class="banner-title" id="bannerTitle">隐藏彩卡降临</strong>
+  </div>
+
+  <!-- 真·大保底轻快吐槽条 -->
+  <div class="pity-toast" id="pityToast" role="status" hidden>大保底已满 · 必出金！</div>
+
+  <!-- 暖调工作室石材舞台 -->
+  <main class="stage" id="stage" data-stage="enter">
+    <div class="stage-stone" aria-hidden="true"></div>
+    <div class="stage-sunlight" aria-hidden="true"></div>
+    <div class="stage-soft-shadow" aria-hidden="true"></div>
+    <div class="stage-grain" aria-hidden="true"></div>
+    <div class="pack-aura" id="packAura" aria-hidden="true"></div>
+    <div class="ground-shadow" id="groundShadow" aria-hidden="true"></div>
+
+    <div class="scene" id="scene">
+      <!-- 拉丝银箔彩虹撕条盲盒 -->
+      <div class="pack" id="pack">
+        <div class="pouch-face front" aria-hidden="true">
+          <span class="tear-guide"></span>
+          <span class="lip-shadow"><i class="foil-lip" id="bodyLip"></i></span>
+        </div>
+
+        <div class="pouch-face back" aria-hidden="true">
+          <div class="back-print-box">
+            <b class="back-mark">2026</b>
+            <p class="back-blurb">年度抽卡结案限定包<br />3 张切片 · 1 转运签 · 1 主卡</p>
+          </div>
+          <i class="back-barcode"></i>
+        </div>
+
+        <!-- 级联卷曲封条容器 -->
+        <div class="tear-flap" id="tearFlap" aria-hidden="true"></div>
+
+        <!-- 真·大保底提示小签 -->
+        <div class="pack-pity-tag" id="packPityTag" hidden>大保底已满 · 必出金！</div>
+
+        <!-- 一次性手势微引导：彩虹撕条旁箭头 + 向右撕开，一碰/撕开即消失 -->
+        <span class="tear-guide-v51" id="tearGuide" aria-hidden="true" hidden>
+          <span class="tear-guide-text">向右撕开</span>
+          <svg class="tear-guide-arrow" viewBox="0 0 34 18" aria-hidden="true"><path d="M2 9 H29 M21 2 L30 9 L21 16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+
+        <!-- 扩大热区抓取层 -->
+        <button class="grab-zone" id="grabZone" type="button" aria-label="2026 年度卡包。按住顶部撕条横向拖动撕开，或摇晃验货透光。"></button>
+      </div>
+    </div>
+
+    <!-- 碎金银箔纸屑 / 棱镜星芒画布 -->
+    <canvas class="confetti-canvas" id="confettiCanvas" aria-hidden="true"></canvas>
+  </main>
+
+  <!-- 开屏叠层 -->
+  <section class="overlay-landing" id="landingOverlay" aria-label="开屏欢迎">
+    <div class="landing-top">
+      <span class="landing-eyebrow" id="countdownPill">2026 跨年限定</span>
+      <h2 class="landing-title">你的今年出金了吗？</h2>
+    </div>
+
+    <div class="landing-bottom">
+      <button class="cta-vermilion" id="btnStart" type="button">开始测试</button>
+      <button class="cta-outline" id="btnBlind" type="button">直接盲撕 →</button>
+    </div>
+  </section>
+
+  <!-- 8 道扎心单选题浮层 -->
+  <section class="overlay-quiz" id="quizOverlay" aria-label="年度体检问答" hidden>
+    <div class="quiz-sheet">
+      <div class="quiz-head">
+        <span class="quiz-progress-text" id="quizProgressText">第 1 / 8 题</span>
+        <span class="quiz-countdown" id="quizCountdown">2026 跨年限定</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="quizProgressFill"></div>
+      </div>
+
+      <span class="quiz-tag" id="quizTag">Q1 · 碳基续航</span>
+      <h2 class="quiz-title" id="quizTitle"></h2>
+      <p class="quiz-sub" id="quizSub"></p>
+      <div class="quiz-options" id="quizOptions"></div>
+      <button class="quiz-reaction" id="quizReaction" type="button" hidden></button>
+
+      <div class="quiz-nav">
+        <button class="ghost-link" id="btnPrev" type="button">← 上一题</button>
+        <span class="quiz-progress-pct" id="quizProgressPct">13%</span>
+        <button class="ghost-link" id="btnHome" type="button">回首页</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3D 检视详情面板（闪膜不糊脸，数值与 CP 在下方） -->
+  <aside class="inspect-panel" id="inspectPanel" hidden aria-label="卡牌详情">
+    <div class="inspect-head">
+      <div>
+        <p class="inspect-kicker" id="inspectKicker">UR · NO.001 · HIDDEN</p>
+        <h3 class="inspect-name" id="inspectName">手搓宇宙 · 一人公司之主</h3>
+        <p class="inspect-sub" id="inspectSub">OPC 终极形态 / 词元点火者</p>
+      </div>
+      <div class="inspect-actions">
+        <button class="mini-btn" id="prevCardBtn" type="button" aria-label="上一张">‹</button>
+        <button class="mini-btn" id="nextCardBtn" type="button" aria-label="下一张">›</button>
+        <button class="mini-btn primary" id="closeInspectBtn" type="button">关闭</button>
+      </div>
+    </div>
+    <p class="inspect-quote" id="inspectQuote"></p>
+    <div class="inspect-stats" id="inspectStats"></div>
+    <div class="inspect-cp" id="inspectCp"></div>
+  </aside>
+
+  <!-- 底部控制台 -->
+  <div class="bottom-chrome" id="bottomChrome" hidden>
+    <p class="gesture-hint hidden" id="gestureHint"></p>
+    <footer class="console-dock" id="consoleDock" aria-label="抽卡控制台">
+      <button class="dock-btn secondary" id="shakeBtn" type="button">摇一摇</button>
+      <button class="dock-btn vermilion" id="tearBtn" type="button">一键撕</button>
+      <button class="dock-btn vermilion" id="flipAllBtn" type="button" hidden>一键翻开</button>
+      <div class="dock-row" id="dockResultRow">
+        <button class="dock-btn ink" id="posterBtn" type="button" hidden>结案单 &amp; 海报</button>
+        <button class="dock-btn secondary" id="againBtn" type="button" hidden>再拆一包</button>
+        <button class="dock-btn secondary" id="quizAgainBtn" type="button" hidden>重答 8 题</button>
+        <button class="dock-btn secondary" id="recalibrateBtn" type="button" hidden>答 8 题重测</button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- 20 卡暖奶油卡册弹窗 -->
+  <div class="modal-shell" id="binderModal" role="dialog" aria-modal="true" aria-labelledby="binderTitle" hidden>
+    <div class="modal-backdrop" id="binderBackdrop"></div>
+    <section class="modal-sheet binder-sheet">
+      <header class="modal-head">
+        <div>
+          <p class="modal-sub" id="binderStatsText">已拆 0 包 · 图鉴 0 / 20</p>
+          <h2 class="modal-title" id="binderTitle">2026 年度卡册图鉴</h2>
+        </div>
+        <div class="modal-head-actions">
+          <button class="mini-btn" id="resetBinderBtn" type="button">重置</button>
+          <button class="mini-btn primary" id="closeBinderBtn" type="button">关闭</button>
+        </div>
+      </header>
+      <div class="binder-grid" id="binderGrid"></div>
+    </section>
+  </div>
+
+  <!-- 9:16 杂志票根风结案单海报弹窗 -->
+  <div class="modal-shell" id="posterModal" role="dialog" aria-modal="true" aria-labelledby="posterTitle" hidden>
+    <div class="modal-backdrop" id="posterBackdrop"></div>
+    <section class="modal-sheet poster-sheet">
+      <header class="modal-head">
+        <div>
+          <h2 class="modal-title" id="posterTitle">年度结案单</h2>
+        </div>
+        <button class="mini-btn primary" id="closePosterBtn" type="button">关闭</button>
+      </header>
+      <div class="poster-preview-wrap">
+        <img id="posterPreviewImg" class="poster-preview-img" alt="2026 年度结案单海报" />
+      </div>
+      <div class="poster-actions">
+        <button class="cta-vermilion" id="downloadPosterBtn" type="button">保存海报</button>
+        <p class="poster-hook">评论区晒出你的本命卡，找你的天选搭子 / 提名 2.0 新卡</p>
+      </div>
+    </section>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+  <canvas id="posterCanvas" style="display:none;"></canvas>
+  <p class="sr-only" id="liveStatus" aria-live="polite"></p>
+
+  <script src="./js/data.js"></script>
+  <script src="./js/emblems.js"></script>
+  <script src="./js/sound.js"></script>
+  <script src="./js/poster.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>
