@@ -2,9 +2,9 @@
 
 ## 1. `prism-holo-pack` (MIT License)
 
-本项目 v2 的物理撕包引擎（240Hz 子步进弹簧求解器、96 段锯齿断茬可控撕裂、12 段卷曲铝箔内衬、松手弹性回弹、32 道矢量彩虹喷流、摇包验货透光、炉石式悬念翻牌与横扫连翻、分区全息遮罩工艺）以及实时 Web Audio API 声效合成器改编自开源项目 [`Lone3m-tech/prism-holo-pack`](https://github.com/Lone3m-tech/prism-holo-pack) 的 MIT 许可源码（`index.html`、`src/`）。
+本项目物理撕包引擎（240Hz 子步进弹簧求解器、96 段锯齿断茬可控撕裂、12 段卷曲铝箔内衬、松手弹性回弹、碎金银箔与棱镜星芒爆发、摇包验货透光、炉石式悬念翻牌与横扫连翻、分区全息遮罩工艺）以及实时 Web Audio API 声效合成器改编自开源项目 [`Lone3m-tech/prism-holo-pack`](https://github.com/Lone3m-tech/prism-holo-pack) 的 MIT 许可源码（`index.html`、`src/`）。
 
-> **Brand Assets Exclusion**：原仓库中 `assets/brand/` 下的 SimpleMkt 品牌字标与光学玻璃展厅背景图（`simplemkt-wordmark*.png`、`stage-optical-*.webp`）以及 `assets/characters/` 均**未被使用、未被复制、未被打包**。本项目的暗房竖纹光学玻璃舞台、胶片微噪点、20 张卡面几何徽章与全部文案均由本项目原创生成。
+> **Brand Assets Exclusion**：原仓库中 `assets/brand/` 下的 SimpleMkt 品牌字标与光学玻璃展厅背景图（`simplemkt-wordmark*.png`、`stage-optical-*.webp`）以及 `assets/characters/` 均**未被使用、未被复制、未被打包**。本项目的 V5 暖调潮玩丝网印 × 90 年代漫绘石材桌面舞台、拉丝银箔彩虹撕条卡包、20 张纯画窗漫绘卡面、矢量票根卡框、12 枚切片贴纸图标与全部文案均由本项目原创生成。
 
 ```text
 MIT License

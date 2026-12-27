@@ -1692,13 +1692,14 @@
   $('#posterBackdrop').addEventListener('click', function () { posterModal.hidden = true; });
   $('#downloadPosterBtn').addEventListener('click', function () {
     if (!posterDataUrl) return;
+    var isMobileWebView = /Android|iPhone|iPad|iPod|Mobile|BiliApp|MicroMessenger/i.test(navigator.userAgent || '');
     var a = document.createElement('a');
     a.href = posterDataUrl;
     a.download = '2026-annual-gacha-' + currentPackRoll.mainCard.id + '.png';
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
-    showToast('已下载 PNG 结案单海报');
+    showToast(isMobileWebView ? '已尝试保存 · 如未弹出请直接长按上方海报' : '已下载 PNG 结案单海报');
   });
 
   againBtn.addEventListener('click', function (e) {
