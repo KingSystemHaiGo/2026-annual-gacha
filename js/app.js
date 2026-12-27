@@ -1251,7 +1251,7 @@
     bottomChrome.classList.add('reveal-mode');
     gestureHint.classList.add('hidden');
     hideTearGuide(true);
-    consoleDock.hidden = false;
+    consoleDock.hidden = true;
     shakeBtn.hidden = true; tearBtn.hidden = true;
     flipAllBtn.hidden = true;
     posterBtn.hidden = true; againBtn.hidden = true; quizAgainBtn.hidden = true; recalibrateBtn.hidden = true;
